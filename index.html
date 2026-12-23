@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9Cloud — Multi-Agent AI Product Factory</title>
+<style>
+  :root{--bg:#0b1220;--panel:#121b2e;--line:#243250;--ink:#e8eefc;--mut:#8fa0c0;
+        --pm:#3b82f6;--build:#a78bfa;--mkt:#f59e0b;--data:#10b981;--bad:#f87171;--ok:#34d399}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+  section{padding:46px 0 10px}
+  h1{font-size:40px;line-height:1.1;margin:0 0 10px}
+  h2{font-size:26px;margin:0 0 6px}
+  h2 small{color:var(--mut);font-weight:500;font-size:15px;margin-left:8px}
+  p{margin:0 0 10px;color:var(--mut)}
+  .hero{padding:64px 0 30px;text-align:center;position:relative;overflow:hidden}
+  .hero p{max-width:640px;margin:0 auto;font-size:18px}
+  .orbs{position:absolute;inset:0;pointer-events:none}
+  .orbs i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;animation:drift 14s ease-in-out infinite alternate}
+  .orbs i:nth-child(1){width:300px;height:300px;background:var(--pm);left:8%;top:-60px}
+  .orbs i:nth-child(2){width:260px;height:260px;background:var(--build);right:10%;top:20px;animation-delay:-5s}
+  .orbs i:nth-child(3){width:220px;height:220px;background:var(--mkt);left:45%;top:120px;animation-delay:-9s}
+  @keyframes drift{to{transform:translate(40px,30px) scale(1.15)}}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
+  svg{width:100%;height:auto;display:block}
+  svg text{font:13px system-ui,sans-serif;fill:var(--ink)}
+  svg .m{fill:var(--mut);font-size:11px}
+  svg .b{font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .chip{border:1px solid var(--line);background:#0e1626;border-radius:99px;padding:5px 12px;font-size:13px;color:var(--ink)}
+  .chip b{color:var(--mut);font-weight:500;margin-right:6px;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+  .stackgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+  .stack{border-radius:14px;border:1px solid var(--line);background:var(--panel);padding:16px;position:relative;overflow:hidden}
+  .stack::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+  .stack h3{margin:0 0 2px;font-size:16px}
+  .stack .sub{color:var(--mut);font-size:13px;margin-bottom:6px}
+  .steps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+  .step{background:#0e1626;border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center;font-size:13px;animation:lit 9s infinite}
+  .step span{display:block;font-size:22px}
+  .step:nth-child(1){animation-delay:0s}.step:nth-child(2){animation-delay:1.5s}.step:nth-child(3){animation-delay:3s}
+  .step:nth-child(4){animation-delay:4.5s}.step:nth-child(5){animation-delay:6s}.step:nth-child(6){animation-delay:7.5s}
+  @keyframes lit{0%,16%{border-color:var(--pm);background:#13244a;transform:translateY(-4px);box-shadow:0 8px 22px #3b82f633}17%,100%{border-color:var(--line);background:#0e1626;transform:none;box-shadow:none}}
+  @media(max-width:700px){.steps{grid-template-columns:repeat(3,1fr)} h1{font-size:30px}}
+  .dash{stroke-dasharray:6 6;animation:flow 1.2s linear infinite}
+  @keyframes flow{to{stroke-dashoffset:-12}}
+  .pulse{animation:pulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes pulse{50%{transform:scale(1.08)}}
+  .spin{animation:spin 6s linear infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .blink{animation:blink 1.6s steps(2) infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .fill{animation:fill 5s ease-in-out infinite}
+  @keyframes fill{0%{width:0}60%,100%{width:100%}}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:8px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+  footer{padding:40px 0 60px;text-align:center;color:var(--mut);font-size:13px}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important} animateMotion,animate{display:none}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="orbs"><i></i><i></i><i></i></div>
+  <div class="wrap" style="position:relative">
+    <h1>9Cloud</h1>
+    <p>A multi-agent factory that goes from a market idea to a live, tested, marketed product.<br><b style="color:var(--ink)">Code decides the order. Agents write the content.</b></p>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- 1 PIPELINE -->
+<section>
+  <h2>The pipeline</h2>
+  <p>One root request in. Live product, assets and scored leads out.</p>
+  <div class="box">
+  <svg viewBox="0 0 960 360" role="img" aria-label="Animated pipeline">
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8fa0c0"/></marker>
+      <path id="p1" d="M150 70H250"/><path id="p2" d="M410 70H510"/><path id="p3" d="M670 70H770"/>
+      <path id="p4" d="M670 85L770 190"/>
+      <path id="back1" d="M590 105C590 290 330 290 330 105"/>
+      <path id="back2" d="M835 225C835 335 330 335 330 105"/>
+    </defs>
+    <!-- nodes -->
+    <g><rect x="20" y="40" width="130" height="60" rx="14" fill="#1b2744" stroke="#3a4a72"/>
+      <text x="85" y="66" text-anchor="middle" class="b">Root request</text><text x="85" y="84" text-anchor="middle" class="m">from a person</text></g>
+    <g class="pulse"><rect x="250" y="40" width="160" height="60" rx="14" fill="#16316b" stroke="var(--pm)"/>
+      <text x="330" y="66" text-anchor="middle" class="b">B1 · Agent PM</text><text x="330" y="84" text-anchor="middle" class="m">research → brief</text></g>
+    <g class="pulse" style="animation-delay:.5s"><rect x="510" y="40" width="160" height="60" rx="14" fill="#2c2358" stroke="var(--build)"/>
+      <text x="590" y="66" text-anchor="middle" class="b">B2 · Agent Build</text><text x="590" y="84" text-anchor="middle" class="m">code → test → deploy</text></g>
+    <g class="pulse" style="animation-delay:1s"><rect x="770" y="40" width="170" height="60" rx="14" fill="#4a3208" stroke="var(--mkt)"/>
+      <text x="855" y="66" text-anchor="middle" class="b">B3 · Marketing</text><text x="855" y="84" text-anchor="middle" class="m">assets → 6 channels</text></g>
+    <g class="pulse" style="animation-delay:1.5s"><rect x="770" y="190" width="170" height="60" rx="14" fill="#0b3d2f" stroke="var(--data)"/>
+      <text x="855" y="216" text-anchor="middle" class="b">B4 · Data</text><text x="855" y="234" text-anchor="middle" class="m">Bronze → Silver → Gold</text></g>
+    <!-- links -->
+    <use href="#p1" stroke="#8fa0c0" stroke-width="2" fill="none" class="dash" marker-end="url(#ar)"/>
+    <use href="#p2" stroke="#8fa0c0" stroke-width="2" fill="none" class="dash" marker-end="url(#ar)"/>
+    <use href="#p3" stroke="#8fa0c0" stroke-width="2" fill="none" class="dash" marker-end="url(#ar)"/>
+    <use href="#p4" stroke="#8fa0c0" stroke-width="2" fill="none" class="dash" marker-end="url(#ar)"/>
+    <use href="#back1" stroke="var(--bad)" stroke-width="2" fill="none" class="dash" marker-end="url(#ar)"/>
+    <use href="#back2" stroke="var(--ok)" stroke-width="2" fill="none" class="dash" marker-end="url(#ar)"/>
+    <!-- packets -->
+    <circle r="6" fill="#fff"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+    <circle r="6" fill="#fff"><animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+    <circle r="6" fill="#fff"><animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+    <circle r="6" fill="#fff"><animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
+    <circle r="5" fill="var(--bad)"><animateMotion dur="4s" repeatCount="indefinite"><mpath href="#back1"/></animateMotion></circle>
+    <circle r="5" fill="var(--ok)"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#back2"/></animateMotion></circle>
+    <!-- labels -->
+    <text x="460" y="262" text-anchor="middle" style="fill:var(--bad)">gap in requirements → back to the exact PM phase</text>
+    <text x="580" y="350" text-anchor="middle" style="fill:var(--ok)">results &amp; insight → portfolio triage</text>
+    <g><rect x="430" y="120" width="320" height="34" rx="10" fill="#0e1626" stroke="#3a4a72" stroke-dasharray="4 4"/>
+      <text x="590" y="142" text-anchor="middle" class="m">human approval before production</text></g>
+  </svg>
+  </div>
+</section>
+
+<!-- 2 PM -->
+<section>
+  <h2>Agent PM <small>6 phases, a code gate after each</small></h2>
+  <div class="box">
+    <div class="steps">
+      <div class="step"><span>🔎</span>P1 Discover</div>
+      <div class="step"><span>🧭</span>P2 Direction</div>
+      <div class="step"><span>🖼️</span>P3 REA</div>
+      <div class="step"><span>✍️</span>P4 Customize</div>
+      <div class="step"><span>🧱</span>P5 Strategy</div>
+      <div class="step"><span>✅</span>P6 Check &amp; pack</div>
+    </div>
+    <div class="chips" style="margin-top:14px">
+      <span class="chip"><b>out</b>pm-output/ (read-only)</span>
+      <span class="chip"><b>cite</b>EV-xxx evidence IDs</span>
+      <span class="chip"><b>critic</b>different model family</span>
+      <span class="chip"><b>lint</b>0-cost schema guard</span>
+    </div>
+  </div>
+
+  <div class="box">
+    <p style="margin-bottom:6px"><b style="color:var(--ink)">REA</b> — reference-site analysis in two layers</p>
+    <svg viewBox="0 0 960 150" role="img" aria-label="REA two layers">
+      <defs><path id="r1" d="M170 75H300"/><path id="r2" d="M470 75H600"/><path id="r3" d="M770 75H820"/></defs>
+      <g><rect x="20" y="40" width="150" height="70" rx="12" fill="#13244a" stroke="var(--pm)"/><text x="95" y="70" text-anchor="middle" class="b">Reference</text><text x="95" y="88" text-anchor="middle" class="m">up to 3 sites</text></g>
+      <g><rect x="300" y="30" width="170" height="90" rx="12" fill="#10243a" stroke="#38bdf8"/>
+         <text x="385" y="58" text-anchor="middle" class="b">Layer 1 · Browser</text>
+         <text x="385" y="78" text-anchor="middle" class="m">Playwright · no model</text>
+         <text x="385" y="95" text-anchor="middle" class="m">raw.json + screenshots</text>
+         <rect x="318" y="104" width="134" height="6" rx="3" fill="#1c3550"/><rect x="318" y="104" width="134" height="6" rx="3" fill="#38bdf8" class="fill" style="animation:none"><animate attributeName="width" values="0;134;134" dur="3s" repeatCount="indefinite"/></rect></g>
+      <g><rect x="600" y="30" width="170" height="90" rx="12" fill="#2c2358" stroke="var(--build)"/>
+         <text x="685" y="58" text-anchor="middle" class="b">Layer 2 · Model</text>
+         <text x="685" y="78" text-anchor="middle" class="m">all tools locked</text>
+         <text x="685" y="95" text-anchor="middle" class="m">writes the analysis</text>
+         <g transform="translate(662 102)"><circle r="3" cx="0" cy="3" fill="var(--build)" class="blink"/><circle r="3" cx="12" cy="3" fill="var(--build)" class="blink" style="animation-delay:.3s"/><circle r="3" cx="24" cy="3" fill="var(--build)" class="blink" style="animation-delay:.6s"/></g></g>
+      <g><rect x="820" y="40" width="130" height="70" rx="12" fill="#0b3d2f" stroke="var(--data)"/><text x="885" y="70" text-anchor="middle" class="b">reference-</text><text x="885" y="88" text-anchor="middle" class="b">analysis.md</text></g>
+      <use href="#r1" stroke="#8fa0c0" stroke-width="2" class="dash"/><use href="#r2" stroke="#8fa0c0" stroke-width="2" class="dash"/><use href="#r3" stroke="#8fa0c0" stroke-width="2" class="dash"/>
+      <circle r="5" fill="#fff"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#r1"/></animateMotion></circle>
+      <circle r="5" fill="#fff"><animateMotion dur="2s" begin=".7s" repeatCount="indefinite"><mpath href="#r2"/></animateMotion></circle>
+      <circle r="5" fill="#fff"><animateMotion dur="2s" begin="1.4s" repeatCount="indefinite"><mpath href="#r3"/></animateMotion></circle>
+    </svg>
+    <div class="legend"><span>Never submits forms · never passes login/CAPTCHA · internal IPs blocked</span><span>Labels: <b style="color:var(--ok)">[VERIFIED]</b> <b style="color:var(--mkt)">[UNVERIFIED]</b> <b style="color:var(--bad)">[LIMITATION]</b></span></div>
+  </div>
+
+  <div class="box">
+    <p style="margin-bottom:8px"><b style="color:var(--ink)">Two-Zone Brief</b></p>
+    <svg viewBox="0 0 960 120">
+      <rect x="20" y="10" width="440" height="100" rx="14" fill="#13244a" stroke="var(--pm)"/>
+      <text x="240" y="42" text-anchor="middle" class="b">Must-Have Outcomes</text><text x="240" y="64" text-anchor="middle" class="m">tied to evidence · becomes acceptance criteria</text>
+      <text x="240" y="90" text-anchor="middle" class="m">EV-001 → US-001 → AC-001</text>
+      <rect x="500" y="10" width="440" height="100" rx="14" fill="#1b2744" stroke="#3a4a72" stroke-dasharray="6 5" class="blink" style="animation-duration:4s"/>
+      <text x="720" y="42" text-anchor="middle" class="b">Creative Freedom Zone</text><text x="720" y="64" text-anchor="middle" class="m">ideas only · never a hard requirement</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 3 BUILD -->
+<section>
+  <h2>Agent Build <small>state machine in the database, so every run can resume</small></h2>
+  <div class="box">
+  <svg viewBox="0 0 960 250" role="img" aria-label="Build state machine">
+    <defs>
+      <path id="b0" d="M80 70H210M250 70H380M420 70H550M590 70H720M760 70H890"/>
+      <path id="fixloop" d="M580 100C580 190 440 190 440 100"/>
+    </defs>
+    <g id="nodes">
+      <rect x="20" y="40" width="120" height="60" rx="12" fill="#2c2358" stroke="var(--build)"/><text x="80" y="66" text-anchor="middle" class="b">3.1 AC</text><text x="80" y="84" text-anchor="middle" class="m">criteria + IDs</text>
+      <rect x="190" y="40" width="120" height="60" rx="12" fill="#2c2358" stroke="var(--build)"/><text x="250" y="66" text-anchor="middle" class="b">3.2 Plan</text><text x="250" y="84" text-anchor="middle" class="m">arch + API</text>
+      <rect x="360" y="40" width="120" height="60" rx="12" fill="#2c2358" stroke="var(--build)"/><text x="420" y="66" text-anchor="middle" class="b">3.3 Tests</text><text x="420" y="84" text-anchor="middle" class="m">SHA-256 lock</text>
+      <rect x="530" y="40" width="120" height="60" rx="12" fill="#2c2358" stroke="var(--build)"/><text x="590" y="66" text-anchor="middle" class="b">3.4 Code</text><text x="590" y="84" text-anchor="middle" class="m">build-runner</text>
+      <rect x="700" y="40" width="120" height="60" rx="12" fill="#3a2a74" stroke="#c4b5fd" class="pulse"/><text x="760" y="66" text-anchor="middle" class="b">3.5 QA</text><text x="760" y="84" text-anchor="middle" class="m">build-qa sandbox</text>
+      <rect x="860" y="130" width="90" height="60" rx="12" fill="#0b3d2f" stroke="var(--data)"/><text x="905" y="156" text-anchor="middle" class="b">3.6 Ship</text><text x="905" y="174" text-anchor="middle" class="m">staging→prod</text>
+    </g>
+    <path d="M140 70H188M310 70H358M480 70H528M650 70H698" stroke="#8fa0c0" stroke-width="2" class="dash" fill="none"/>
+    <path d="M820 70C860 70 905 90 905 128" stroke="#8fa0c0" stroke-width="2" class="dash" fill="none"/>
+    <!-- fix loop QA -> Code -->
+    <path d="M760 100C760 210 590 210 590 102" stroke="var(--bad)" stroke-width="2" fill="none" class="dash"/>
+    <text x="675" y="228" text-anchor="middle" style="fill:var(--bad)">fix loop (bounded retries)</text>
+    <circle r="5" fill="var(--bad)"><animateMotion dur="3s" repeatCount="indefinite" path="M760 100C760 210 590 210 590 102"/></circle>
+    <circle r="5" fill="#fff"><animateMotion dur="5s" repeatCount="indefinite" path="M80 70H760"/></circle>
+    <!-- gate -->
+    <g class="blink" style="animation-duration:2.4s"><rect x="680" y="130" width="160" height="26" rx="8" fill="#0e1626" stroke="var(--ok)"/><text x="760" y="148" text-anchor="middle" style="fill:var(--ok)">failed = 0 and 100% AC covered</text></g>
+  </svg>
+  <div class="legend"><span><i style="background:var(--build)"></i>code worker writes but cannot test itself</span><span><i style="background:#c4b5fd"></i>QA runs with no network, read-only disk</span><span><i style="background:var(--ok)"></i>human token to reach production</span></div>
+  </div>
+</section>
+
+<!-- 4 MKT + DATA -->
+<section>
+  <h2>Marketing &amp; Data</h2>
+  <div class="box">
+  <svg viewBox="0 0 960 300" role="img" aria-label="Marketing and data">
+    <defs>
+      <path id="c1" d="M200 150L330 40"/><path id="c2" d="M200 150L330 90"/><path id="c3" d="M200 150L330 140"/>
+      <path id="c4" d="M200 150L330 190"/><path id="c5" d="M200 150L330 240"/><path id="c6" d="M200 150L330 275"/>
+    </defs>
+    <g class="pulse"><rect x="30" y="115" width="170" height="70" rx="14" fill="#4a3208" stroke="var(--mkt)"/><text x="115" y="146" text-anchor="middle" class="b">Live URL</text><text x="115" y="165" text-anchor="middle" class="m">+ UTM per channel</text></g>
+    <g>
+      <rect x="330" y="26" width="120" height="28" rx="14" fill="#1b2744" stroke="#3a4a72"/><text x="390" y="45" text-anchor="middle">Instagram</text>
+      <rect x="330" y="76" width="120" height="28" rx="14" fill="#1b2744" stroke="#3a4a72"/><text x="390" y="95" text-anchor="middle">Facebook</text>
+      <rect x="330" y="126" width="120" height="28" rx="14" fill="#1b2744" stroke="#3a4a72"/><text x="390" y="145" text-anchor="middle">Reddit</text>
+      <rect x="330" y="176" width="120" height="28" rx="14" fill="#1b2744" stroke="#3a4a72"/><text x="390" y="195" text-anchor="middle">Threads</text>
+      <rect x="330" y="226" width="120" height="28" rx="14" fill="#1b2744" stroke="#3a4a72"/><text x="390" y="245" text-anchor="middle">TikTok</text>
+      <rect x="330" y="262" width="120" height="28" rx="14" fill="#1b2744" stroke="#3a4a72"/><text x="390" y="281" text-anchor="middle">YouTube</text>
+    </g>
+    <use href="#c1" stroke="var(--mkt)" stroke-width="1.6" class="dash"/><use href="#c2" stroke="var(--mkt)" stroke-width="1.6" class="dash"/><use href="#c3" stroke="var(--mkt)" stroke-width="1.6" class="dash"/>
+    <use href="#c4" stroke="var(--mkt)" stroke-width="1.6" class="dash"/><use href="#c5" stroke="var(--mkt)" stroke-width="1.6" class="dash"/><use href="#c6" stroke="var(--mkt)" stroke-width="1.6" class="dash"/>
+    <circle r="4" fill="#fff"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#c1"/></animateMotion></circle>
+    <circle r="4" fill="#fff"><animateMotion dur="2s" begin=".3s" repeatCount="indefinite"><mpath href="#c2"/></animateMotion></circle>
+    <circle r="4" fill="#fff"><animateMotion dur="2s" begin=".6s" repeatCount="indefinite"><mpath href="#c3"/></animateMotion></circle>
+    <circle r="4" fill="#fff"><animateMotion dur="2s" begin=".9s" repeatCount="indefinite"><mpath href="#c4"/></animateMotion></circle>
+    <circle r="4" fill="#fff"><animateMotion dur="2s" begin="1.2s" repeatCount="indefinite"><mpath href="#c5"/></animateMotion></circle>
+    <circle r="4" fill="#fff"><animateMotion dur="2s" begin="1.5s" repeatCount="indefinite"><mpath href="#c6"/></animateMotion></circle>
+    <!-- medallion -->
+    <path d="M460 150H540" stroke="#8fa0c0" stroke-width="2" class="dash"/>
+    <g><rect x="540" y="110" width="110" height="80" rx="12" fill="#3a2a16" stroke="#b45309"/><text x="595" y="145" text-anchor="middle" class="b">Bronze</text><text x="595" y="165" text-anchor="middle" class="m">raw</text></g>
+    <path d="M650 150H690" stroke="#8fa0c0" stroke-width="2" class="dash"/>
+    <g><rect x="690" y="110" width="110" height="80" rx="12" fill="#2a3340" stroke="#94a3b8"/><text x="745" y="145" text-anchor="middle" class="b">Silver</text><text x="745" y="165" text-anchor="middle" class="m">clean · dedupe</text></g>
+    <path d="M800 150H830" stroke="#8fa0c0" stroke-width="2" class="dash"/>
+    <g class="pulse"><rect x="830" y="110" width="110" height="80" rx="12" fill="#3f3508" stroke="#facc15"/><text x="885" y="145" text-anchor="middle" class="b">Gold</text><text x="885" y="165" text-anchor="middle" class="m">CPL · leads</text></g>
+    <circle r="5" fill="#fff"><animateMotion dur="3.5s" repeatCount="indefinite" path="M460 150H940"/></circle>
+    <!-- lead bar -->
+    <text x="540" y="225" class="m">Lead score from in-product behaviour</text>
+    <rect x="540" y="236" width="400" height="14" rx="7" fill="#0e1626" stroke="var(--line)"/>
+    <rect x="540" y="236" width="400" height="14" rx="7" fill="url(#g)"/>
+    <defs><linearGradient id="g"><stop offset="0" stop-color="#60a5fa"/><stop offset=".5" stop-color="#fbbf24"/><stop offset="1" stop-color="#f87171"/></linearGradient></defs>
+    <text x="548" y="270" class="m">COLD</text><text x="720" y="270" class="m">WARM</text><text x="905" y="270" class="m">HOT</text>
+    <circle cy="243" r="9" fill="#fff" stroke="#0b1220" stroke-width="2"><animate attributeName="cx" values="560;740;920;740;560" dur="8s" repeatCount="indefinite"/></circle>
+  </svg>
+  </div>
+</section>
+
+<!-- 5 ISOLATION -->
+<section>
+  <h2>Isolation by design <small>each box is a separate network or permission zone</small></h2>
+  <div class="box">
+  <svg viewBox="0 0 960 330" role="img" aria-label="Network isolation">
+    <rect x="10" y="10" width="560" height="310" rx="16" fill="none" stroke="var(--pm)" stroke-dasharray="7 6" class="dash"/>
+    <text x="24" y="32" style="fill:var(--pm)" class="b">ninecloud-net · core services</text>
+    <g><rect x="30" y="50" width="120" height="50" rx="10" fill="#13244a" stroke="var(--pm)"/><text x="90" y="80" text-anchor="middle">pm-service</text>
+       <rect x="170" y="50" width="130" height="50" rx="10" fill="#2c2358" stroke="var(--build)"/><text x="235" y="80" text-anchor="middle">build-service</text>
+       <rect x="320" y="50" width="120" height="50" rx="10" fill="#4a3208" stroke="var(--mkt)"/><text x="380" y="80" text-anchor="middle">mkt-service</text>
+       <rect x="450" y="50" width="110" height="50" rx="10" fill="#0b3d2f" stroke="var(--data)"/><text x="505" y="80" text-anchor="middle" font-size="12">data-provision</text></g>
+    <g><rect x="30" y="140" width="165" height="52" rx="10" fill="#0e1626" stroke="#3a4a72"/><text x="112" y="162" text-anchor="middle">PostgreSQL 17</text><text x="112" y="180" text-anchor="middle" class="m">1 DB + 1 role per service</text>
+       <rect x="215" y="140" width="165" height="52" rx="10" fill="#0e1626" stroke="#3a4a72"/><text x="297" y="162" text-anchor="middle">MinIO</text><text x="297" y="180" text-anchor="middle" class="m">pm-outputs · build-artifacts</text>
+       <rect x="400" y="140" width="160" height="52" rx="10" fill="#0e1626" stroke="#3a4a72"/><text x="480" y="162" text-anchor="middle">RabbitMQ</text><text x="480" y="180" text-anchor="middle" class="m">events · scheduling</text></g>
+    <path d="M90 100V140M235 100L260 140M380 100L330 140M505 100V140" stroke="#8fa0c0" class="dash"/>
+    <g><rect x="30" y="225" width="530" height="80" rx="12" fill="#0e1626" stroke="var(--line)"/>
+       <text x="295" y="250" text-anchor="middle" class="b">Paperclip control plane</text><text x="295" y="270" text-anchor="middle" class="m">cases · issues · agent wake-ups (/heartbeat)</text>
+       <text x="295" y="290" text-anchor="middle" class="m">Nginx in front · 9Router model gateway</text></g>
+    <!-- zones -->
+    <rect x="590" y="10" width="360" height="95" rx="16" fill="none" stroke="var(--build)" stroke-dasharray="7 6" class="dash"/>
+    <text x="604" y="32" style="fill:var(--build)" class="b">runner-net · code worker</text>
+    <rect x="610" y="45" width="150" height="45" rx="10" fill="#2c2358" stroke="var(--build)"/><text x="685" y="72" text-anchor="middle">build-runner</text>
+    <rect x="775" y="45" width="160" height="45" rx="10" fill="#2c2358" stroke="var(--build)"/><text x="855" y="72" text-anchor="middle">build-checks</text>
+    <rect x="590" y="115" width="360" height="95" rx="16" fill="none" stroke="#c4b5fd" stroke-dasharray="7 6" class="dash"/>
+    <text x="604" y="137" style="fill:#c4b5fd" class="b">build-qa · network: none · read-only</text>
+    <rect x="610" y="150" width="200" height="45" rx="10" fill="#3a2a74" stroke="#c4b5fd"/><text x="710" y="177" text-anchor="middle">Playwright QA sandbox</text>
+    <g class="pulse"><text x="860" y="178" font-size="26">🔒</text></g>
+    <rect x="590" y="220" width="360" height="100" rx="16" fill="none" stroke="var(--ok)" stroke-dasharray="7 6" class="dash"/>
+    <text x="604" y="242" style="fill:var(--ok)" class="b">sites-net · generated products</text>
+    <rect x="610" y="255" width="160" height="45" rx="10" fill="#0b3d2f" stroke="var(--ok)"/><text x="690" y="276" text-anchor="middle">site-host</text><text x="690" y="291" text-anchor="middle" class="m">node --permission</text>
+    <text x="800" y="283" class="m">no DB · no storage</text>
+    <path d="M560 75H610M680 90V115" stroke="#8fa0c0" class="dash" stroke-width="1.5"/>
+  </svg>
+  </div>
+</section>
+
+<!-- 6 TECH STACK -->
+<section>
+  <h2>Tech stack</h2>
+  <div class="stackgrid">
+    <div class="stack" style="--c:var(--pm)"><h3>Agent PM</h3><div class="sub">services/agent-pm · pm-service</div>
+      <div class="chips"><span class="chip">TypeScript 5.9</span><span class="chip">Node ≥ 22</span><span class="chip">zod 4</span><span class="chip">pg 8</span><span class="chip">vitest 4</span><span class="chip">tsx</span><span class="chip">Playwright</span><span class="chip">Gemini CLI (agy)</span></div></div>
+    <div class="stack" style="--c:var(--build)"><h3>Agent Build</h3><div class="sub">build-service · build-runner · build-checks · build-qa</div>
+      <div class="chips"><span class="chip">Python 3.12</span><span class="chip">FastAPI</span><span class="chip">Uvicorn</span><span class="chip">Pydantic 2</span><span class="chip">httpx</span><span class="chip">psycopg 3</span><span class="chip">jsonschema</span><span class="chip">MinIO SDK</span><span class="chip">Node bridge (Unix sockets)</span><span class="chip">Playwright (QA)</span><span class="chip">pytest</span></div></div>
+    <div class="stack" style="--c:var(--mkt)"><h3>Marketing</h3><div class="sub">mkt-service</div>
+      <div class="chips"><span class="chip">Python 3.12</span><span class="chip">FastAPI</span><span class="chip">Pydantic 2</span><span class="chip">httpx</span><span class="chip">RabbitMQ</span><span class="chip">UTM tracking</span><span class="chip">6 social channels</span></div></div>
+    <div class="stack" style="--c:var(--data)"><h3>Data &amp; tenants</h3><div class="sub">data-provision-svc</div>
+      <div class="chips"><span class="chip">Python 3.12</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL 17</span><span class="chip">Bronze/Silver/Gold</span><span class="chip">Multi-tenant API</span></div></div>
+    <div class="stack" style="--c:#38bdf8"><h3>Site hosting</h3><div class="sub">site-host</div>
+      <div class="chips"><span class="chip">Node 22</span><span class="chip">node --permission</span><span class="chip">LRU, max 10 processes</span><span class="chip">staging + prod release</span></div></div>
+    <div class="stack" style="--c:#f472b6"><h3>Models</h3><div class="sub">writer vs critic from different families</div>
+      <div class="chips"><span class="chip">Antigravity / Gemini CLI</span><span class="chip">9Router gateway</span><span class="chip">Claude · Grok · Codex fallback</span><span class="chip">Quota pools per agent</span></div></div>
+    <div class="stack" style="--c:#94a3b8"><h3>Platform</h3><div class="sub">infra/</div>
+      <div class="chips"><span class="chip">Docker Compose</span><span class="chip">PostgreSQL 17</span><span class="chip">MinIO</span><span class="chip">RabbitMQ 3.13</span><span class="chip">Nginx</span><span class="chip">Paperclip</span><span class="chip">sslip.io wildcard DNS</span></div></div>
+    <div class="stack" style="--c:#facc15"><h3>Contracts &amp; delivery</h3><div class="sub">shared/ · .github/</div>
+      <div class="chips"><span class="chip">JSON Schema</span><span class="chip">heartbeat</span><span class="chip">build-strategy</span><span class="chip">test-report</span><span class="chip">GitHub Actions CI</span><span class="chip">CD via SSH</span><span class="chip">smoke tests</span></div></div>
+  </div>
+</section>
+
+<!-- 7 STATUS -->
+<section>
+  <h2>Status</h2>
+  <div class="box" style="border-color:var(--mkt)">
+    <p style="margin:0;color:var(--ink)">Work in progress. The PM → Build chain is being rolled out in stages. No end-to-end results are claimed yet.</p>
+  </div>
+</section>
+
+</div>
+<footer>Based on the 9Cloud repository design docs.</footer>
+</body>
+</html>
